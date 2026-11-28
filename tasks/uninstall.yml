@@ -42,6 +42,7 @@
               {{ apisix_container_network }}
           register: apisix_network_deletion_result
           changed_when: apisix_container_network in apisix_network_deletion_result.stdout
+          failed_when: apisix_network_deletion_result.rc != 0 and 'not found' not in apisix_network_deletion_result.stderr
 
     - name: Ensure APISIX path does not exist
       ansible.builtin.file:
