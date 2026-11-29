@@ -25,6 +25,7 @@
   with_items:
     - env
     - labels
+  register: apisix_support_files_result
 
 - name: Ensure APISIX configuration file installed
   ansible.builtin.copy:
@@ -33,6 +34,7 @@
     mode: "0644"
     owner: "{{ apisix_uid }}"
     group: "{{ apisix_gid }}"
+  register: apisix_config_file_result
 
 - name: Ensure APISIX container image is pulled via community.docker.docker_image_pull
   when: devture_systemd_docker_base_container_image_pull_method == 'ansible-module'
@@ -83,3 +85,17 @@
     src: "{{ role_path }}/templates/systemd/apisix.service.j2"
     dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ apisix_identifier }}.service"
     mode: "0644"
+  register: apisix_systemd_service_result
+
+- name: Determine whether APISIX needs a restart
+  ansible.builtin.set_fact:
+    apisix_restart_necessary: >-
+      {{
+        apisix_support_files_result.changed | default(false)
+        or apisix_config_file_result.changed | default(false)
+        or apisix_container_image_pull_result_ansible_module.changed | default(false)
+        or apisix_container_image_pull_result_command.changed | default(false)
+        or apisix_network_creation_result_ansible_module.changed | default(false)
+        or apisix_network_creation_result_command.changed | default(false)
+        or apisix_systemd_service_result.changed | default(false)
+      }}
