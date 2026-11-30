@@ -59,6 +59,7 @@
       loop:
         - "{{ apisix_base_path }}/env"
         - "{{ apisix_base_path }}/labels"
+        - "{{ apisix_config_path }}/config.yaml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ apisix_identifier }}.service"
 
 - name: Determine whether APISIX container is stale
