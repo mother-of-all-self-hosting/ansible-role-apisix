@@ -52,7 +52,7 @@
     - name: Assert that a APISIX restart is considered necessary
       ansible.builtin.assert:
         that: apisix_restart_necessary | bool
-        fail_msg: "A APISIX restart is not considered necessary, even though its configuration changed"
+        fail_msg: "An APISIX restart is not considered necessary, even though its configuration changed"
 
     - name: Install APISIX again, without any configuration changes
       ansible.builtin.include_role:
@@ -66,7 +66,7 @@
           - apisix_restart_necessary | bool
           - apisix_container_stale | bool
         fail_msg: >-
-          A APISIX restart is no longer considered necessary,
+          An APISIX restart is no longer considered necessary,
           even though the running container was created from an older configuration
 
     - name: Install APISIX again, in check mode
@@ -82,7 +82,7 @@
         that:
           - apisix_restart_necessary | bool
           - apisix_container_stale | bool
-        fail_msg: "A APISIX restart is not considered necessary in check mode, even though the running container is stale"
+        fail_msg: "An APISIX restart is not considered necessary in check mode, even though the running container is stale"
 
     - name: Assert that the original APISIX container is still running
       ansible.builtin.command:
@@ -121,7 +121,7 @@
         that:
           - not apisix_container_stale | bool
           - not apisix_restart_necessary | bool
-        fail_msg: "A APISIX restart is considered necessary, even though the running container is up to date"
+        fail_msg: "An APISIX restart is considered necessary, even though the running container is up to date"
 
 - name: Run the default scenario's APISIX verification after the restart
   ansible.builtin.import_playbook: ../default/verify.yml
