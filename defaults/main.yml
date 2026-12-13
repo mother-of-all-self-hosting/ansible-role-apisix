@@ -31,6 +31,8 @@ apisix_config_path: "{{ apisix_base_path }}/config"
 # renovate: datasource=docker depName=apache/apisix versioning=semver
 apisix_version: 3.21.0
 
+apisix_architecture: amd64
+
 apisix_uid: ""
 apisix_gid: ""
 
